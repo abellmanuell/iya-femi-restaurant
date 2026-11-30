@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand green sampled from the logo background: #00392A */
+  --color-brand-50: #eaf6f1;
+  --color-brand-100: #cce9dd;
+  --color-brand-200: #9dd3bd;
+  --color-brand-300: #67b796;
+  --color-brand-400: #3a9873;
+  --color-brand-500: #1f7a57;
+  --color-brand-600: #136246;
+  --color-brand-700: #0b4d37;
+  --color-brand-800: #00392a;
+  --color-brand-900: #002a1f;
+  --color-brand-950: #001a13;
+
+  /* Foodrive brand (from the Foodrive/Superdrive theme) */
+  --color-foodrive-50: oklch(97% 0.04 160);
+  --color-foodrive-100: oklch(94% 0.06 160);
+  --color-foodrive-400: oklch(74% 0.18 160);
+  --color-foodrive-500: oklch(66% 0.2 160);
+  --color-foodrive-600: oklch(60% 0.19 160);
+  --color-foodrive-700: oklch(52% 0.16 160);
+  --color-foodrive-800: oklch(44% 0.12 160);
+  --color-foodrive-900: oklch(34% 0.08 160);
+
+  /* Used only for review stars */
+  --color-accent-500: #e9a23b;
+
+  --color-ink: #10201a;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-ink font-sans antialiased;
+  }
+  h1, h2, h3 {
+    @apply tracking-tight;
+  }
+  ::selection {
+    @apply bg-brand-800 text-white;
+  }
+}
