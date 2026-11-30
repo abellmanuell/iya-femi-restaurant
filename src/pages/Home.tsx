@@ -15,7 +15,7 @@ import {
   UtensilsCrossed,
   Wheat,
 } from 'lucide-react'
-import logo from '../assets/iya-femi-logo.webp'
+import storefront from '../assets/iya-femi-restaurant.webp'
 import { ButtonLink, ExternalButton } from '../components/Button'
 import OrderNowSection from '../components/OrderNowSection'
 import SectionHeading from '../components/SectionHeading'
@@ -83,10 +83,26 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative mx-auto aspect-square w-full max-w-md lg:max-w-lg">
-            <img src={logo} alt={`${site.name} logo`} className="size-full scale-125 object-contain" />
-            <div aria-hidden="true" className="absolute inset-[6%] rounded-full border border-white/10" />
-            <div aria-hidden="true" className="absolute inset-[18%] rounded-full border border-white/15" />
+          <div className="group relative mx-auto aspect-square w-full max-w-md motion-safe:animate-hero-in lg:max-w-lg">
+            {/* Ripple waves radiating out from the photo */}
+            <div aria-hidden="true" className="absolute inset-[12%] rounded-full border border-white/25 motion-safe:animate-hero-ripple" />
+            <div aria-hidden="true" className="absolute inset-[12%] rounded-full border border-white/25 motion-safe:animate-hero-ripple motion-safe:[animation-delay:2s]" />
+
+            <div aria-hidden="true" className="absolute inset-0 rounded-full border border-white/10" />
+            {/* Slowly rotating dashed ring */}
+            <div aria-hidden="true" className="absolute inset-[6%] rounded-full border border-dashed border-white/25 motion-safe:animate-hero-spin" />
+
+            <div className="absolute inset-[12%] motion-safe:animate-hero-float">
+              <div className="size-full overflow-hidden rounded-full shadow-2xl shadow-black/30 ring-4 ring-white/10 transition duration-500 group-hover:ring-white/25">
+                <img
+                  src={storefront}
+                  alt={`${site.name} storefront`}
+                  width={1400}
+                  height={1050}
+                  className="size-full object-cover object-[50%_40%] transition duration-700 ease-out group-hover:scale-110"
+                />
+              </div>
+            </div>
           </div>
         </div>
 
