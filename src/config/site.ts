@@ -1,15 +1,15 @@
 // Central place for brand + contact details.
-// TODO: replace the placeholder phone, email, address and hours with real values.
+// TODO: replace the placeholder phone, email and Mon–Sat hours with real values.
 export const site = {
   name: 'Iya Femi Restaurant',
   shortName: 'Iya Femi',
   tagline: 'Home-style Nigerian meals, cooked with love.',
   phone: '+234 000 000 0000', // placeholder
   email: 'hello@iyafemirestaurant.com', // placeholder
-  address: 'Lagos, Nigeria', // placeholder
+  address: 'Niger, Nigeria',
   hours: [
     { days: 'Mon – Sat', time: '8:00 AM – 9:00 PM' }, // placeholder
-    { days: 'Sunday', time: '12:00 PM – 8:00 PM' }, // placeholder
+    { days: 'Sunday', time: 'Closed' },
   ],
   foodrive: {
     web: 'https://myfoodrive.com',
@@ -25,5 +25,6 @@ export const site = {
 export const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
+  { to: '/feedback', label: 'Feedback' },
   { to: '/contact', label: 'Contact' },
 ] as const

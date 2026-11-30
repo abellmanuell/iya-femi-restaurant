@@ -23,7 +23,7 @@ import { site } from '../config/site'
 
 const quickFacts = [
   { icon: Bike, text: 'Fast delivery via Foodrive' },
-  { icon: Clock, text: 'Open daily' },
+  { icon: Clock, text: 'Open Monday to Saturday' },
   { icon: ChefHat, text: 'Cooked fresh every morning' },
 ]
 
