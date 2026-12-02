@@ -16,7 +16,7 @@ import {
   Wheat,
 } from 'lucide-react'
 import storefront from '../assets/iya-femi-restaurant.webp'
-import { ButtonLink, ExternalButton } from '../components/Button'
+import { ButtonLink, ExternalButton, OrderNowButton } from '../components/Button'
 import OrderNowSection from '../components/OrderNowSection'
 import SectionHeading from '../components/SectionHeading'
 import { site } from '../config/site'
@@ -66,9 +66,9 @@ export default function Home() {
               Eat with us, or get it delivered with Foodrive.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ExternalButton href={site.foodrive.web} variant="light">
+              <OrderNowButton variant="light">
                 Order Now via Foodrive <ArrowRight className="size-4" />
-              </ExternalButton>
+              </OrderNowButton>
               <ButtonLink to="/about" variant="outlineLight">
                 Our Story
               </ButtonLink>

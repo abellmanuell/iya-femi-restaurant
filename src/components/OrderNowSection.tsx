@@ -26,7 +26,7 @@ export function FoodriveTile({ className = 'size-12' }: { className?: string }) 
 
 export default function OrderNowSection() {
   return (
-    <section id="order" className="mx-auto max-w-7xl bg-white px-4 py-20 sm:px-6 lg:px-10">
+    <section id="order" className="scroll-mt-18 mx-auto max-w-7xl bg-white px-4 py-20 sm:px-6 lg:px-10">
       <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-foodrive-500 to-foodrive-700 px-6 py-12 text-white sm:px-12 lg:px-16 lg:py-16">
         <img
           src={foodriveLogo}

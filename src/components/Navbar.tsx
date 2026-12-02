@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { NavLink, useLocation } from 'react-router'
 import { ArrowRight, Menu, X } from 'lucide-react'
 import Logo from './Logo'
-import { ExternalButton } from './Button'
-import { navLinks, site } from '../config/site'
+import { OrderNowButton } from './Button'
+import { navLinks } from '../config/site'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -38,13 +38,9 @@ export default function Navbar() {
         </div>
 
         <div className="hidden md:block">
-          <ExternalButton
-            href={site.foodrive.web}
-            variant={dark ? 'light' : 'primary'}
-            className="px-5 py-2.5"
-          >
+          <OrderNowButton variant={dark ? 'light' : 'primary'} className="px-5 py-2.5">
             Order Now <ArrowRight className="size-4" />
-          </ExternalButton>
+          </OrderNowButton>
         </div>
 
         <button
@@ -79,13 +75,13 @@ export default function Navbar() {
               </NavLink>
             ))}
           </div>
-          <ExternalButton
-            href={site.foodrive.web}
+          <OrderNowButton
             variant={dark ? 'light' : 'primary'}
             className="mt-4 w-full"
+            onClick={() => setOpen(false)}
           >
             Order Now via Foodrive <ArrowRight className="size-4" />
-          </ExternalButton>
+          </OrderNowButton>
         </div>
       )}
     </header>

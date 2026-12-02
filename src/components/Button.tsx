@@ -28,6 +28,34 @@ export function ButtonLink({
   )
 }
 
+/**
+ * Takes the customer to the Foodrive "Order Now" section (#order).
+ * Scrolls smoothly when the section is on the current page; otherwise goes to the Home page's section.
+ */
+export function OrderNowButton({
+  variant = 'primary',
+  className = '',
+  children,
+  onClick,
+}: Common & { onClick?: () => void }) {
+  return (
+    <Link
+      to="/#order"
+      className={`${base} ${styles[variant]} ${className}`}
+      onClick={(e) => {
+        const section = document.getElementById('order')
+        if (section) {
+          e.preventDefault()
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
+        onClick?.()
+      }}
+    >
+      {children}
+    </Link>
+  )
+}
+
 export function ExternalButton({
   href,
   variant = 'primary',
