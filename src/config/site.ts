@@ -1,5 +1,5 @@
 // Central place for brand + contact details.
-// TODO: replace the placeholder email and Mon–Sat hours with real values.
+// TODO: replace the placeholder email with the real one.
 export const site = {
   name: 'Iya Femi Restaurant',
   shortName: 'Iya Femi',
@@ -10,15 +10,15 @@ export const site = {
   email: 'hello@iyafemirestaurant.com', // placeholder
   address: 'Niger, Nigeria',
   hours: [
-    { days: 'Mon – Sat', time: '8:00 AM – 9:00 PM' }, // placeholder
+    { days: 'Mon – Sat', time: '9:00 AM – 10:00 PM' },
     { days: 'Sunday', time: 'Closed' },
   ],
   // Machine-readable version of `hours` for Google (24h times). Keep in sync with `hours` above.
   openingHours: [
     {
       days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '08:00',
-      closes: '21:00',
+      opens: '09:00',
+      closes: '22:00',
     },
   ],
   foodrive: {
