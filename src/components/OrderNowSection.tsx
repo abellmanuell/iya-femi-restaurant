@@ -32,6 +32,7 @@ export default function OrderNowSection() {
           src={foodriveLogo}
           alt=""
           aria-hidden="true"
+          loading="lazy"
           className="pointer-events-none absolute -bottom-16 -right-16 size-80 opacity-10"
         />
 

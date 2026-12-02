@@ -43,11 +43,13 @@ export default function Footer() {
 
         <div>
           <h3 className="text-sm font-bold uppercase tracking-wider text-brand-900">Visit us</h3>
+          <address className="not-italic">
           <ul className="mt-4 space-y-3 text-sm">
             <li className="flex gap-3"><MapPin className="size-4 shrink-0 text-brand-600" />{site.address}</li>
             <li className="flex gap-3"><Phone className="size-4 shrink-0 text-brand-600" />{site.phone}</li>
             <li className="flex gap-3"><Mail className="size-4 shrink-0 text-brand-600" />{site.email}</li>
           </ul>
+          </address>
         </div>
 
         <div>

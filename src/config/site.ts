@@ -5,11 +5,21 @@ export const site = {
   shortName: 'Iya Femi',
   tagline: 'Home-style Nigerian meals, cooked with love.',
   phone: '+234 000 000 0000', // placeholder
+  // Set to false once `phone` is the real number, so it is shared with Google (structured data).
+  phoneIsPlaceholder: true,
   email: 'hello@iyafemirestaurant.com', // placeholder
   address: 'Niger, Nigeria',
   hours: [
     { days: 'Mon – Sat', time: '8:00 AM – 9:00 PM' }, // placeholder
     { days: 'Sunday', time: 'Closed' },
+  ],
+  // Machine-readable version of `hours` for Google (24h times). Keep in sync with `hours` above.
+  openingHours: [
+    {
+      days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '08:00',
+      closes: '21:00',
+    },
   ],
   foodrive: {
     web: 'https://myfoodrive.com',

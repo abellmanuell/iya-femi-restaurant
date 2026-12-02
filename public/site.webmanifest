@@ -1,0 +1,10 @@
+{
+  "name": "Iya Femi Restaurant",
+  "short_name": "Iya Femi",
+  "description": "Home-style Nigerian meals, cooked with love. Order via Foodrive.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#00392A",
+  "icons": [{ "src": "/iya-femi-logo.webp", "sizes": "any", "type": "image/webp" }]
+}

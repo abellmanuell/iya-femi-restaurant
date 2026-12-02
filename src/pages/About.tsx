@@ -38,6 +38,9 @@ export default function About() {
           <img
             src={logo}
             alt={`${site.name} logo`}
+            width={800}
+            height={800}
+            loading="lazy"
             className="relative aspect-square w-full rounded-[2.5rem] bg-brand-800 object-cover "
           />
         </div>

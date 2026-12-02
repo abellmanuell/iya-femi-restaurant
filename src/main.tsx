@@ -1,30 +1,17 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import './index.css'
-import RootLayout from './layouts/RootLayout.tsx'
-import Home from './pages/Home.tsx'
-import About from './pages/About.tsx'
-import Contact from './pages/Contact.tsx'
-import Feedback from './pages/Feedback.tsx'
-import NotFound from './pages/NotFound.tsx'
+import { routes } from './routes.tsx'
 
-const router = createBrowserRouter([
-  {
-    path: '/',
-    Component: RootLayout,
-    children: [
-      { index: true, Component: Home },
-      { path: 'about', Component: About },
-      { path: 'contact', Component: Contact },
-      { path: 'feedback', Component: Feedback },
-      { path: '*', Component: NotFound },
-    ],
-  },
-])
-
-createRoot(document.getElementById('root')!).render(
+const router = createBrowserRouter(routes)
+const container = document.getElementById('root')!
+const app = (
   <StrictMode>
     <RouterProvider router={router} />
-  </StrictMode>,
+  </StrictMode>
 )
+
+// Pages are pre-rendered at build time (scripts/prerender.mjs): hydrate that HTML instead of replacing it.
+if (container.firstElementChild) hydrateRoot(container, app)
+else createRoot(container).render(app)

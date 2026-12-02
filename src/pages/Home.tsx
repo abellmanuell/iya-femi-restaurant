@@ -96,7 +96,8 @@ export default function Home() {
               <div className="size-full overflow-hidden rounded-full shadow-2xl shadow-black/30 ring-4 ring-white/10 transition duration-500 group-hover:ring-white/25">
                 <img
                   src={storefront}
-                  alt={`${site.name} storefront`}
+                  alt={`${site.name} storefront, home-style Nigerian restaurant in Niger State`}
+                  fetchPriority="high"
                   width={1400}
                   height={1050}
                   className="size-full object-cover object-[50%_40%] transition duration-700 ease-out group-hover:scale-110"
