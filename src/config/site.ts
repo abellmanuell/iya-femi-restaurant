@@ -1,12 +1,12 @@
 // Central place for brand + contact details.
-// TODO: replace the placeholder phone, email and Mon–Sat hours with real values.
+// TODO: replace the placeholder email and Mon–Sat hours with real values.
 export const site = {
   name: 'Iya Femi Restaurant',
   shortName: 'Iya Femi',
   tagline: 'Home-style Nigerian meals, cooked with love.',
-  phone: '+234 000 000 0000', // placeholder
-  // Set to false once `phone` is the real number, so it is shared with Google (structured data).
-  phoneIsPlaceholder: true,
+  phone: '+234 806 524 9697',
+  // Set to true if `phone` is ever a placeholder, so it is not shared with Google (structured data).
+  phoneIsPlaceholder: false,
   email: 'hello@iyafemirestaurant.com', // placeholder
   address: 'Niger, Nigeria',
   hours: [
