@@ -2,14 +2,14 @@ import { useState, type FormEvent } from 'react'
 import { CheckCircle2, MessageSquareHeart, Send, Star } from 'lucide-react'
 import { ButtonLink } from '../components/Button'
 import { site } from '../config/site'
-import { submitFeedback, visitTypes, type VisitType } from '../lib/feedback'
+import { FeedbackError, submitFeedback, visitTypes, type VisitType } from '../lib/feedback'
 
 const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-ink outline-none transition placeholder:text-ink/40 focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/15'
 
 const ratingLabels = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent']
 
-const emptyForm = { name: '', email: '', visitType: visitTypes[0] as VisitType, dish: '', message: '' }
+const emptyForm = { visitType: visitTypes[0] as VisitType, message: '' }
 
 type Status = 'idle' | 'submitting' | 'sent' | 'emailed' | 'error'
 
@@ -19,6 +19,7 @@ export default function Feedback() {
   const [form, setForm] = useState(emptyForm)
   const [status, setStatus] = useState<Status>('idle')
   const [ratingError, setRatingError] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault()
@@ -30,14 +31,12 @@ export default function Feedback() {
     try {
       const result = await submitFeedback({
         rating,
-        name: form.name.trim(),
-        email: form.email.trim() || undefined,
         visitType: form.visitType,
-        dish: form.dish.trim() || undefined,
         message: form.message.trim(),
       })
       setStatus(result.via === 'api' ? 'sent' : 'emailed')
-    } catch {
+    } catch (err) {
+      setErrorMessage(err instanceof FeedbackError ? err.message : '')
       setStatus('error')
     }
   }
@@ -60,7 +59,7 @@ export default function Feedback() {
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-gray-600">
             Whether you ate with us or ordered through Foodrive, tell us what you loved and what we
-            can do better. Every note is read by the {site.shortName} team.
+            can do better. Feedback is anonymous, and every note is read by the {site.shortName} team.
           </p>
         </div>
       </section>
@@ -151,23 +150,8 @@ export default function Feedback() {
               </div>
             </fieldset>
 
-            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            <div className="mt-8 grid gap-5">
               <label className="grid gap-2 text-sm font-semibold text-brand-900">
-                Name
-                <input required className={inputClass} placeholder="Your name" value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })} />
-              </label>
-              <label className="grid gap-2 text-sm font-semibold text-brand-900">
-                <span>Email <span className="font-normal text-gray-500">(optional)</span></span>
-                <input type="email" className={inputClass} placeholder="you@example.com" value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })} />
-              </label>
-              <label className="grid gap-2 text-sm font-semibold text-brand-900 sm:col-span-2">
-                <span>What did you order? <span className="font-normal text-gray-500">(optional)</span></span>
-                <input className={inputClass} placeholder="e.g. Amala & Ewedu, Party Jollof Rice" value={form.dish}
-                  onChange={(e) => setForm({ ...form, dish: e.target.value })} />
-              </label>
-              <label className="grid gap-2 text-sm font-semibold text-brand-900 sm:col-span-2">
                 Your feedback
                 <textarea required rows={5} className={`${inputClass} resize-y`}
                   placeholder="Tell us about the food, the service, or anything we could improve."
@@ -178,7 +162,7 @@ export default function Feedback() {
 
             {status === 'error' && (
               <p className="mt-5 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
-                Sorry, we couldn&apos;t send your feedback. Please try again in a moment.
+                {errorMessage || 'Sorry, we couldn\u2019t send your feedback. Please try again in a moment.'}
               </p>
             )}
 
